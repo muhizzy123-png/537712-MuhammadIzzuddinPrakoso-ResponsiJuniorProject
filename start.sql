@@ -1,0 +1,6 @@
+create type status as enum ('Freelance', 'Fulltime');
+create table if not exists proyek (id_proyek serial primary key, nama_proyek varchar(200) not null, client varchar(100), budget int not null);
+create table if not exists developer (id_dev serial primary key, id_proyek int references proyek(id_proyek), nama_dev varchar(200) not null, status_kontrak status not null, fitur_selesai int default 0, jumlah_bug int default 0);
+
+insert into proyek (nama_proyek, client, budget) values ('Web Company Profile', 'CV Sejahtera', 8000000), ('Sistem Parkis QR', 'Dinas Perhubungan', 15000000), ('IoT Agriculture App', 'Tani Indonesia Maju', 25000000), ('E-Commerce Startup', 'PT Maju Mundur', 100000000), ('AI Fraud Detection', 'Unicorn Fintech', 150000000);
+insert into developer (id_proyek, nama_dev, status_kontrak, fitur_selesai, jumlah_bug) values (1, 'Dini', 'Freelance', 2, 0), (2, 'Tono', 'Fulltime', 3, 1), (3, 'Joni', 'Freelance', 5, 2), (4, 'Lani', 'Fulltime', 6, 1), (5, 'Yono', 'Freelance', 10, 2);
